@@ -396,7 +396,7 @@ async function boot() {
   startBootProgress();
 
   try {
-    const response = await fetch("data.json", { cache: "no-store" });
+    const response = await fetch("data.json?v=20261104-1", { cache: "no-store" });
     if (!response.ok) throw new Error(`Could not load data.json (${response.status})`);
     const data = await response.json();
     if (!Array.isArray(data.projects) || !Array.isArray(data.advancements)) {
