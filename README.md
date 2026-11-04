@@ -12,31 +12,14 @@ All copy, links, and project lists live in **`data.json`**. Change that file and
 
 | Field | Purpose |
 | --- | --- |
-| `person` | Name, headline, focus areas, skills |
-| `socials.github` / `socials.x` | Shown in the header, hero, and footer |
-| `papers`, `projects`, `opensource`, `writing`, `competitive`, `highlights` | Section items, URLs, and gallery images |
-| `sections` | Section titles and short intros |
-| `config` | Optional profile URLs (hidden until filled) |
+| `person` | Name, headline, biography, focus areas, avatar, and skills |
+| `socials` | GitHub, LinkedIn, X, and Substack links |
+| `projects` | The five curated project worlds, evidence metrics, stack tags, and repository URLs |
+| `advancements` | Hackathon and open-source entries, links, and gallery images |
 
-### Optional profile buttons
+Project `icon` values reference the inline SVG symbols in `index.html`. Routes use hashes such as `#projects`, `#project/onepass`, and `#about`, so project details can be linked directly.
 
-At the top of `data.json`:
-
-```json
-"config": {
-  "linkedin": "",
-  "leetcode": "",
-  "codeforces": "",
-  "codeforcesHandle": "",
-  "substack": ""
-}
-```
-
-Leave a value empty to hide that button. Paste a full URL to show it.
-
-- **LinkedIn**, **X**, **Substack**, and **Codeforces** show as buttons when their URLs are set.
-- **LeetCode** stays hidden while `config.leetcode` is empty.
-- Ratings are never hardcoded. If `config.codeforcesHandle` is set, the page requests `https://codeforces.com/api/user.info` at runtime and shows a live rating badge only when that call succeeds. If the API is blocked or fails, the badge is omitted.
+The options screen stores day/night and motion preferences in local storage when available. Reduced-motion system preferences are respected by default.
 
 ## Preview locally
 

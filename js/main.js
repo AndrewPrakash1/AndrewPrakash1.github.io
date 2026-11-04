@@ -1,9 +1,11 @@
-/* Content and optional profile URLs: data.json.
-   config.linkedin / leetcode / codeforces / substack — empty values hide those buttons.
-   Codeforces rating is fetched live; it is never hardcoded. */
-const CONFIG_KEYS = ["linkedin", "leetcode", "codeforces", "substack"];
-
-const filled = (value) => typeof value === "string" && value.trim().length > 0;
+const el = (id) => document.getElementById(id);
+const app = el("app");
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const validRoutes = new Set(["home", "projects", "about", "advancements", "contact", "options"]);
+let siteData = null;
+let bootDismissed = false;
+let returnProjectId = null;
+let bootTimer = null;
 
 const escapeHtml = (value) =>
   String(value)
@@ -12,328 +14,406 @@ const escapeHtml = (value) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
-const el = (id) => document.getElementById(id);
+const filled = (value) => typeof value === "string" && value.trim().length > 0;
 
-function splitName(name) {
-  const parts = name.trim().split(/\s+/);
-  if (parts.length === 1) return [parts[0], ""];
-  return [parts[0], parts.slice(1).join(" ")];
+function readStorage(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
 }
 
-function extLink(href, label, className, optionalKey) {
-  const optional = optionalKey ? ` data-optional="${escapeHtml(optionalKey)}"` : "";
-  return `<a class="${className}"${optional} href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-}
-
-function renderNav(data) {
-  const list = el("nav-list");
-  list.innerHTML = data.nav
-    .map(
-      (item) =>
-        `<li><a href="#${escapeHtml(item.id)}">${escapeHtml(item.label)}</a></li>`
-    )
-    .join("");
-
-  const actions = [];
-  if (filled(data.socials.github)) {
-    actions.push(extLink(data.socials.github, "GitHub", "btn"));
-  }
-  if (filled(data.config.substack)) {
-    actions.push(extLink(data.config.substack, "Writing", "btn ghost", "substack"));
-  }
-  el("header-actions").innerHTML = actions.join("");
-}
-
-function renderHero(data) {
-  const [first, rest] = splitName(data.person.name);
-  el("hero-eyebrow").textContent = data.person.headline;
-  el("hero-display").innerHTML = `
-    <span class="line">${escapeHtml(first)}</span>
-    <span class="line accent">${escapeHtml(rest)}</span>
-  `;
-  el("hero-lede").textContent = data.person.focus.join(" · ");
-  const badge = data.highlights?.badge;
-  const badgeRow = el("hero-badge-row");
-  if (filled(badge)) {
-    badgeRow.innerHTML = `<a class="hero-badge" href="#highlights">${escapeHtml(badge)}</a>`;
-  } else {
-    badgeRow.replaceChildren();
-  }
-  el("skill-row").innerHTML = data.person.skills
-    .map((skill) => `<li>${escapeHtml(skill)}</li>`)
-    .join("");
-
-  const ctas = [];
-  ctas.push(`<a class="btn" href="#projects">Projects -&gt;</a>`);
-  if (filled(data.socials.github)) {
-    ctas.push(extLink(data.socials.github, "GitHub", "btn ghost"));
-  }
-  if (filled(data.socials.x)) {
-    ctas.push(extLink(data.socials.x, "X", "btn ghost"));
-  }
-  if (filled(data.config.linkedin)) {
-    ctas.push(extLink(data.config.linkedin, "LinkedIn", "btn ghost", "linkedin"));
-  }
-  if (filled(data.config.substack)) {
-    ctas.push(extLink(data.config.substack, "Writing", "btn ghost", "substack"));
-  }
-  el("hero-cta").innerHTML = ctas.join("");
-
-  const tickerBits = [...data.person.skills, ...data.person.focus, data.person.name];
-  const loop = tickerBits.concat(tickerBits);
-  el("ticker-track").innerHTML = loop
-    .map((bit, index) => (index % 2 ? `<b>${escapeHtml(bit)}</b>` : escapeHtml(bit)))
-    .join("<span aria-hidden='true'> / </span>");
-}
-
-function renderSectionHeads(sections) {
-  const map = {
-    highlights: "highlights",
-    papers: "papers",
-    projects: "projects",
-    opensource: "open-source",
-    writing: "writing",
-    compete: "compete",
-  };
-  Object.entries(map).forEach(([key, id]) => {
-    const section = document.getElementById(id);
-    if (!section || !sections[key]) return;
-    const title = section.querySelector("h2 span");
-    const intro = section.querySelector(".block-head p");
-    if (title) title.textContent = sections[key].title;
-    if (intro) intro.textContent = sections[key].intro;
-  });
-}
-
-function renderHighlights(data) {
-  const list = el("highlights-list");
-  const items = data.highlights?.items || [];
-  if (!items.length) {
-    list.closest("section")?.remove();
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
     return;
   }
-  list.innerHTML = items
-    .map((item) => {
-      const architecture = (item.architecture || [])
-        .map(
-          (row) => `
-          <li>
-            <span class="arch-part">${escapeHtml(row.part)}</span>
-            <span>${escapeHtml(row.detail)}</span>
-          </li>`
-        )
-        .join("");
-      const team = (item.team || []).map((name) => escapeHtml(name)).join(" · ");
-      const links = (item.links || [])
-        .filter((link) => filled(link.url))
-        .map((link) => extLink(link.url, escapeHtml(link.label), "chip-link"))
-        .join("");
-      const images = (item.images || [])
-        .map(
-          (image) => `
-          <figure>
-            <a href="${escapeHtml(image.src)}" target="_blank" rel="noopener noreferrer">
-              <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="lazy" />
-            </a>
-          </figure>`
-        )
-        .join("");
-      return `
-        <article class="highlight-card">
-          <span class="status">${escapeHtml(item.kicker)}</span>
-          <h3>${escapeHtml(item.project)}</h3>
-          <p class="highlight-event">${escapeHtml(item.title)}</p>
-          <p>${escapeHtml(item.summary)}</p>
-          <ul class="arch-list">${architecture}</ul>
-          <p class="team-line">Team: ${team}</p>
-          <div class="profile-row">${links}</div>
-          <div class="gallery">${images}</div>
-        </article>`;
-    })
-    .join("");
 }
 
-function renderPapers(papers) {
-  el("papers-list").innerHTML = papers
-    .map(
-      (paper, index) => `
-      <li class="prize-item">
-        <span class="prize-index">${String(index + 1).padStart(2, "0")}</span>
-        ${extLink(paper.url, escapeHtml(paper.name), "")}
-        <p>${escapeHtml(paper.description)}</p>
-      </li>`
-    )
-    .join("");
+let timePreference = readStorage("andrew.time") === "night" ? "night" : "day";
+let storedMotion = readStorage("andrew.motion");
+let motionPreference = storedMotion === "full" || storedMotion === "reduced"
+  ? storedMotion
+  : reducedMotionQuery.matches
+    ? "reduced"
+    : "full";
+
+function projectIcon(name) {
+  const safeName = /^[a-z0-9-]+$/.test(name) ? name : "projects";
+  return `<svg aria-hidden="true"><use href="#icon-${safeName}"></use></svg>`;
 }
 
-function renderProjects(projects) {
-  el("projects-list").innerHTML = projects
+function externalLink(href, label, className = "") {
+  return `<a class="${escapeHtml(className)}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+}
+
+function applyPreferences() {
+  app.dataset.time = timePreference;
+  app.dataset.motion = motionPreference;
+  const night = timePreference === "night";
+  const reduced = motionPreference === "reduced";
+  el("time-toggle").textContent = `Time: ${night ? "Night" : "Day"}`;
+  el("time-toggle").setAttribute("aria-pressed", String(night));
+  el("motion-toggle").textContent = `Motion: ${reduced ? "Reduced" : "Full"}`;
+  el("motion-toggle").setAttribute("aria-pressed", String(reduced));
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", night ? "#071221" : "#17281d");
+}
+
+function renderProjects() {
+  el("projects-list").innerHTML = siteData.projects
     .map((project) => {
-      const title = project.title || project.name;
+      const proof = project.proof[0];
       return `
-        <a class="card" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">
-          <span class="kicker">${escapeHtml(project.name)}</span>
-          <h3>${escapeHtml(title)}</h3>
-          <p>${escapeHtml(project.description)}</p>
-          <span class="more">Open repo -&gt;</span>
+        <a class="project-row" href="#project/${escapeHtml(project.id)}" data-project-id="${escapeHtml(project.id)}">
+          <span class="project-slot">${projectIcon(project.icon)}</span>
+          <span class="project-copy">
+            <span class="project-heading">
+              <h3>${escapeHtml(project.name)}</h3>
+              <span class="project-category">${escapeHtml(project.category)}</span>
+            </span>
+            <span class="project-summary">${escapeHtml(project.summary)}</span>
+          </span>
+          <span class="project-proof">
+            <strong>${escapeHtml(proof.value)}</strong>
+            <span>${escapeHtml(proof.label)}</span>
+            <svg class="project-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </span>
         </a>`;
     })
     .join("");
 }
 
-function renderOpenSource(items) {
-  el("oss-list").innerHTML = items
+function renderProjectDetail(project) {
+  const proof = project.proof
     .map(
       (item) => `
-      <article class="oss-card">
-        <span class="status">${escapeHtml(item.status)}</span>
-        <h3>${escapeHtml(item.title)}</h3>
-        <p>${escapeHtml(item.detail)}</p>
-        <div class="oss-meta">
-          <span class="repo-name">${escapeHtml(item.repo)}</span>
-          ${extLink(item.url, "View pull request -&gt;", "chip-link")}
-        </div>
-      </article>`
+        <div class="proof-item">
+          <strong>${escapeHtml(item.value)}</strong>
+          <span>${escapeHtml(item.label)}</span>
+        </div>`
+    )
+    .join("");
+  const features = project.features
+    .map((feature) => `<li>${escapeHtml(feature)}</li>`)
+    .join("");
+  const stack = project.stack
+    .map((item) => `<li>${escapeHtml(item)}</li>`)
+    .join("");
+
+  el("project-detail").innerHTML = `
+    <header class="detail-hero">
+      <span class="project-slot">${projectIcon(project.icon)}</span>
+      <div>
+        <span class="project-category">${escapeHtml(project.category)} · ${escapeHtml(project.repo)}</span>
+        <h2 id="project-detail-title" data-route-heading tabindex="-1">${escapeHtml(project.name)}</h2>
+        <span class="detail-status">${escapeHtml(project.status)}</span>
+      </div>
+    </header>
+    <p class="detail-lede">${escapeHtml(project.summary)}</p>
+    <div class="proof-grid" aria-label="Project evidence">${proof}</div>
+    <div class="detail-grid">
+      <section class="detail-section">
+        <h3>What I built</h3>
+        <p>${escapeHtml(project.detail)}</p>
+      </section>
+      <section class="detail-section">
+        <h3>Inside the build</h3>
+        <ul class="feature-list">${features}</ul>
+      </section>
+    </div>
+    <ul class="tag-list" aria-label="Technology stack">${stack}</ul>
+    <p class="detail-note">${escapeHtml(project.note)}</p>`;
+  el("project-repo-link").href = project.url;
+  el("project-repo-link").setAttribute("aria-label", `Open ${project.name} repository on GitHub`);
+}
+
+function renderAbout() {
+  const person = siteData.person;
+  const skills = person.skills
+    .map(
+      (skill) => `
+        <div class="skill-item">
+          <span class="skill-slot" aria-hidden="true"></span>
+          <span>${escapeHtml(skill)}</span>
+        </div>`
+    )
+    .join("");
+
+  el("about-content").innerHTML = `
+    <aside class="about-sidebar" aria-label="Player identity">
+      <div class="portrait-frame">
+        <img src="${escapeHtml(person.avatar)}" alt="Andrew Prakash's GitHub avatar" />
+      </div>
+      <section class="about-panel">
+        <h3 class="profile-name">${escapeHtml(person.name)}</h3>
+        <p class="profile-headline">${escapeHtml(person.headline)}</p>
+        <dl class="profile-facts">
+          <div><dt>Class</dt><dd>ML builder</dd></div>
+          <div><dt>Focus</dt><dd>${escapeHtml(person.focus.join(" · "))}</dd></div>
+          <div><dt>Mode</dt><dd>Measurable systems</dd></div>
+        </dl>
+      </section>
+    </aside>
+    <div class="about-main">
+      <section class="about-panel">
+        <h3>Current quest</h3>
+        <p class="about-copy">${escapeHtml(person.bio)}</p>
+        <p class="availability">${escapeHtml(person.availability)}</p>
+      </section>
+      <section class="about-panel">
+        <h3>Inventory</h3>
+        <div class="skill-grid">${skills}</div>
+      </section>
+    </div>`;
+}
+
+function renderAdvancements() {
+  el("advancements-list").innerHTML = siteData.advancements
+    .map((item) => {
+      const architecture = item.architecture.length
+        ? `<ul class="architecture-list">${item.architecture
+            .map(
+              (row) => `
+                <li>
+                  <strong>${escapeHtml(row.part)}</strong>
+                  ${escapeHtml(row.detail)}
+                </li>`
+            )
+            .join("")}</ul>`
+        : "";
+      const team = item.team.length
+        ? `<p class="team-line">Team: ${item.team.map(escapeHtml).join(" · ")}</p>`
+        : "";
+      const links = `<div class="advancement-links">${item.links
+        .map((link) => externalLink(link.url, link.label, "mc-button small-button"))
+        .join("")}</div>`;
+      const gallery = item.images.length
+        ? `<div class="advancement-gallery">${item.images
+            .map(
+              (image) => `
+                <figure>
+                  <a href="${escapeHtml(image.src)}" target="_blank" rel="noopener noreferrer" aria-label="Open full image: ${escapeHtml(image.alt)}">
+                    <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="lazy" />
+                  </a>
+                </figure>`
+            )
+            .join("")}</div>`
+        : "";
+
+      return `
+        <article class="advancement-card">
+          <div class="advancement-content">
+            <span class="advancement-status">
+              <svg aria-hidden="true"><use href="#icon-advancements"></use></svg>
+              ${escapeHtml(item.status)}
+            </span>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p class="advancement-event">${escapeHtml(item.event)}</p>
+            <p class="advancement-summary">${escapeHtml(item.summary)}</p>
+            ${architecture}
+            ${team}
+            ${links}
+          </div>
+          ${gallery}
+        </article>`;
+    })
+    .join("");
+}
+
+function renderContact() {
+  const channels = [
+    { key: "github", name: "GitHub", detail: "Code, experiments, and project notes" },
+    { key: "linkedin", name: "LinkedIn", detail: "Education, work, and hackathon updates" },
+    { key: "x", name: "X", detail: "Short updates and conversations" },
+    { key: "substack", name: "Substack", detail: "Longer writing and technical notes" }
+  ];
+
+  el("contact-links").innerHTML = channels
+    .filter((channel) => filled(siteData.socials[channel.key]))
+    .map(
+      (channel) => `
+        <a class="contact-link" href="${escapeHtml(siteData.socials[channel.key])}" target="_blank" rel="noopener noreferrer">
+          <span>
+            <strong>${escapeHtml(channel.name)}</strong>
+            <small>${escapeHtml(channel.detail)}</small>
+          </span>
+          <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+        </a>`
     )
     .join("");
 }
 
-function renderWriting(data) {
-  const list = el("writing-list");
-  if (!filled(data.config.substack) && !filled(data.writing?.url)) {
-    list.closest("section")?.remove();
+function parseRoute() {
+  const raw = window.location.hash.replace(/^#/, "") || "home";
+  const [name, id] = raw.split("/");
+  if (name === "project" && siteData) {
+    const project = siteData.projects.find((item) => item.id === id);
+    return project ? { name: "project", project } : { name: "projects" };
+  }
+  return { name: validRoutes.has(name) ? name : "home" };
+}
+
+function showRoute({ moveFocus = true } = {}) {
+  if (!siteData) return;
+  const route = parseRoute();
+  const activeName = route.name;
+
+  document.querySelectorAll("[data-screen]").forEach((screen) => {
+    const active = screen.dataset.screen === activeName;
+    screen.hidden = !active;
+    screen.classList.toggle("is-active", active);
+  });
+
+  if (route.name === "project") {
+    renderProjectDetail(route.project);
+    document.title = `${route.project.name} | Andrew Prakash`;
+  } else {
+    const titles = {
+      home: siteData.site.title,
+      projects: "Project inventory | Andrew Prakash",
+      about: "Player profile | Andrew Prakash",
+      advancements: "Advancements | Andrew Prakash",
+      contact: "Contact | Andrew Prakash",
+      options: "Options | Andrew Prakash"
+    };
+    document.title = titles[route.name];
+  }
+
+  app.dataset.route = activeName;
+  el("hotbar").hidden = activeName === "home";
+  el("escape-hint").hidden = activeName === "home";
+
+  const navRoute = activeName === "project" ? "projects" : activeName;
+  document.querySelectorAll("[data-nav]").forEach((link) => {
+    if (link.dataset.nav === navRoute) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  const activeScreen = document.querySelector(`[data-screen="${activeName}"]`);
+  activeScreen.querySelector(".screen-body")?.scrollTo(0, 0);
+
+  if (moveFocus) {
+    window.requestAnimationFrame(() => {
+      if (activeName === "projects" && returnProjectId) {
+        const trigger = document.querySelector(`[data-project-id="${returnProjectId}"]`);
+        if (trigger) {
+          trigger.focus({ preventScroll: true });
+          returnProjectId = null;
+          return;
+        }
+      }
+      activeScreen.querySelector("[data-route-heading]")?.focus({ preventScroll: true });
+    });
+  }
+}
+
+function dismissBoot() {
+  if (bootDismissed) return;
+  bootDismissed = true;
+  window.clearInterval(bootTimer);
+  el("boot-progress").style.width = "100%";
+  el("boot-stage").textContent = "World ready · 100%";
+  const boot = el("boot");
+  if (motionPreference === "reduced" || reducedMotionQuery.matches) {
+    boot.hidden = true;
     return;
   }
-  const url = data.writing?.url || data.config.substack;
-  const label = data.writing?.label || "Substack";
-  const description = data.writing?.description || "Writing on Substack.";
-  list.innerHTML = `
-    <article class="writing-card">
-      <h3>${escapeHtml(label)}</h3>
-      <p>${escapeHtml(description)}</p>
-      <div class="profile-row">
-        ${extLink(url, "Open Substack -&gt;", "chip-link", "substack")}
-      </div>
-    </article>
-  `;
+  boot.classList.add("is-leaving");
+  window.setTimeout(() => {
+    boot.hidden = true;
+  }, 230);
 }
 
-function renderCompete(data) {
-  const profiles = [];
-  if (filled(data.config.codeforces)) {
-    profiles.push(
-      extLink(data.config.codeforces, "Codeforces profile", "chip-link", "codeforces")
-    );
-  }
-  if (filled(data.config.leetcode)) {
-    profiles.push(
-      extLink(data.config.leetcode, "LeetCode profile", "chip-link", "leetcode")
-    );
-  }
-
-  el("compete-grid").innerHTML = `
-    <article class="compete-card">
-      <h3>${escapeHtml(data.competitive.solutions.name)}</h3>
-      <p>${escapeHtml(data.competitive.solutions.description)}</p>
-      <div class="profile-row">
-        ${extLink(data.competitive.solutions.url, "Solutions repo -&gt;", "chip-link")}
-        ${profiles.join("")}
-        <span class="rating-badge" id="cf-rating" hidden></span>
-      </div>
-    </article>
-  `;
+function startBootProgress() {
+  let progress = 0;
+  bootTimer = window.setInterval(() => {
+    progress = Math.min(88, progress + 8);
+    el("boot-progress").style.width = `${progress}%`;
+    el("boot-stage").textContent = progress < 48
+      ? `Loading terrain · ${progress}%`
+      : `Placing project blocks · ${progress}%`;
+  }, 70);
 }
 
-function renderFooter(data) {
-  const links = [];
-  if (filled(data.socials.github)) {
-    links.push(`<li>${extLink(data.socials.github, "GitHub", "")}</li>`);
-  }
-  if (filled(data.socials.x)) {
-    links.push(`<li>${extLink(data.socials.x, "X", "")}</li>`);
-  }
-  if (filled(data.config.linkedin)) {
-    links.push(`<li>${extLink(data.config.linkedin, "LinkedIn", "", "linkedin")}</li>`);
-  }
-  if (filled(data.config.substack)) {
-    links.push(`<li>${extLink(data.config.substack, "Substack", "", "substack")}</li>`);
-  }
-  el("footer-links").innerHTML = links.join("");
-}
+function wireEvents() {
+  window.addEventListener("hashchange", () => showRoute());
 
-function wireNav() {
-  const nav = document.querySelector(".nav");
-  const toggle = document.querySelector(".nav-toggle");
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(open));
+  document.addEventListener("click", (event) => {
+    const projectLink = event.target.closest("[data-project-id]");
+    if (projectLink) returnProjectId = projectLink.dataset.projectId;
   });
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (!bootDismissed) {
+      dismissBoot();
+      return;
+    }
+    const route = parseRoute();
+    if (route.name === "project") {
+      window.location.hash = "projects";
+    } else if (route.name !== "home") {
+      window.location.hash = "home";
     }
   });
-}
 
-function hideEmptyOptionalButtons(config) {
-  CONFIG_KEYS.forEach((key) => {
-    if (!filled(config[key])) {
-      document.querySelectorAll(`[data-optional="${key}"]`).forEach((node) => {
-        node.remove();
-      });
-    }
+  el("skip-link").addEventListener("click", (event) => {
+    event.preventDefault();
+    const activeScreen = document.querySelector("[data-screen]:not([hidden])");
+    activeScreen?.querySelector("[data-route-heading]")?.focus();
   });
-}
 
-async function loadCodeforcesRating(handle, profileUrl) {
-  const badge = el("cf-rating");
-  if (!badge || !filled(handle)) return;
-  try {
-    const response = await fetch(
-      `https://codeforces.com/api/user.info?handles=${encodeURIComponent(handle)}`
-    );
-    if (!response.ok) return;
-    const payload = await response.json();
-    const user = payload.status === "OK" ? payload.result?.[0] : null;
-    if (!user || typeof user.rating !== "number") return;
-    const rank = filled(user.rank) ? user.rank : "";
-    const href = filled(profileUrl) ? profileUrl : `https://codeforces.com/profile/${encodeURIComponent(handle)}`;
-    badge.innerHTML = `${extLink(
-      href,
-      `${escapeHtml(String(user.rating))}${rank ? ` <span class="rank">${escapeHtml(rank)}</span>` : ""}`,
-      ""
-    )}`;
-    badge.hidden = false;
-    badge.classList.add("is-live");
-  } catch {
-    /* Fail closed: no rating, no placeholder. */
-  }
+  el("boot-skip").addEventListener("click", dismissBoot);
+  el("retry-button").addEventListener("click", () => window.location.reload());
+
+  el("time-toggle").addEventListener("click", () => {
+    timePreference = timePreference === "day" ? "night" : "day";
+    writeStorage("andrew.time", timePreference);
+    applyPreferences();
+  });
+
+  el("motion-toggle").addEventListener("click", () => {
+    motionPreference = motionPreference === "full" ? "reduced" : "full";
+    writeStorage("andrew.motion", motionPreference);
+    applyPreferences();
+  });
+
+  reducedMotionQuery.addEventListener("change", (event) => {
+    if (readStorage("andrew.motion")) return;
+    motionPreference = event.matches ? "reduced" : "full";
+    applyPreferences();
+  });
 }
 
 async function boot() {
-  const response = await fetch("data.json", { cache: "no-store" });
-  if (!response.ok) {
-    throw new Error(`Could not load data.json (${response.status})`);
+  applyPreferences();
+  wireEvents();
+  startBootProgress();
+
+  try {
+    const response = await fetch("data.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`Could not load data.json (${response.status})`);
+    const data = await response.json();
+    if (!Array.isArray(data.projects) || !Array.isArray(data.advancements)) {
+      throw new Error("World data has an invalid structure");
+    }
+    siteData = data;
+    renderProjects();
+    renderAbout();
+    renderAdvancements();
+    renderContact();
+    showRoute({ moveFocus: false });
+    window.setTimeout(dismissBoot, motionPreference === "reduced" ? 0 : 620);
+  } catch (error) {
+    dismissBoot();
+    el("site-error").hidden = false;
+    console.error(error);
   }
-  const data = await response.json();
-  document.title = data.site.title;
-  renderNav(data);
-  renderSectionHeads(data.sections);
-  renderHero(data);
-  renderHighlights(data);
-  renderPapers(data.papers);
-  renderProjects(data.projects);
-  renderOpenSource(data.opensource);
-  renderWriting(data);
-  renderCompete(data);
-  renderFooter(data);
-  hideEmptyOptionalButtons(data.config);
-  wireNav();
-  loadCodeforcesRating(data.config.codeforcesHandle, data.config.codeforces);
 }
 
-boot().catch((error) => {
-  el("hero-lede").textContent = "Could not load site data.";
-  console.error(error);
-});
+boot();

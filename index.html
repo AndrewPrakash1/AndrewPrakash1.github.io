@@ -2,17 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Andrew Prakash</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Andrew Prakash | ML Engineer</title>
     <meta
       name="description"
-      content="Engineering student at Thapar Institute of Engineering and Technology. Computer Vision, ML/AI."
+      content="Andrew Prakash builds measurable computer vision and machine learning systems. Explore five selected projects in a Minecraft-inspired portfolio."
     />
-    <meta name="theme-color" content="#010002" />
-    <meta property="og:title" content="Andrew Prakash" />
+    <meta name="theme-color" content="#17281d" />
+    <meta property="og:title" content="Andrew Prakash | ML Engineer" />
     <meta
       property="og:description"
-      content="Engineering student at Thapar Institute of Engineering and Technology. Computer Vision, ML/AI."
+      content="Computer vision, verifiable reasoning, and machine learning systems, presented as a playable world."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://andrewprakash1.github.io" />
@@ -20,106 +20,273 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,500;75..125,800&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="noise" aria-hidden="true"></div>
+    <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="icon-projects" viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M4 6h10v4H4zm14 0h10v4H18zM4 14h10v4H4zm14 0h10v4H18zM4 22h10v4H4zm14 0h10v4H18z" />
+          <path fill="currentColor" d="M2 4h14v2H2zm14 0h14v2H16zM2 12h14v2H2zm14 0h14v2H16zM2 20h14v2H2zm14 0h14v2H16z" />
+        </symbol>
+        <symbol id="icon-player" viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M10 2h12v4h4v12h-4v4H10v-4H6V6h4z" />
+          <path fill="#253427" d="M10 10h4v4h-4zm8 0h4v4h-4zm-6 8h8v2h-8z" />
+          <path fill="currentColor" d="M4 26h24v4H4z" />
+        </symbol>
+        <symbol id="icon-advancements" viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M6 2h20v4h4v10h-4v4h-6v4h4v4h4v4H4v-4h4v-4h4v-4H6v-4H2V6h4z" />
+          <path fill="#4a3d12" d="M10 6h12v10h-4v4h-4v-4h-4z" />
+        </symbol>
+        <symbol id="icon-contact" viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M2 4h28v22H2z" />
+          <path fill="#2d332b" d="M4 6h24v4L16 20 4 10zm0 8 10 8h4l10-8v10H4z" />
+        </symbol>
+        <symbol id="icon-options" viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M12 2h8v4h4V4h4v4h-4v4h4v8h-4v4h4v4h-4v-4h-4v4h-8v-4H8v4H4v-4h4v-4H4v-8h4V8H4V4h4v2h4zm0 10v8h8v-8z" />
+        </symbol>
+        <symbol id="icon-arrow" viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M4 14h16V6h4v4h4v4h4v4h-4v4h-4v4h-4v-8H4z" />
+        </symbol>
+        <symbol id="icon-onepass" viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="#d8e2e5" d="M2 4h8v3H2zm20 0h8v3h-8zM5 2h3v6H5zm19 0h3v6h-3zM9 7h14v3H9zm4 3h6v6h-6z" />
+          <path fill="#56cfe1" d="M13 12h6v5h-6z" />
+          <path fill="#263238" d="M14 13h4v3h-4z" />
+          <path fill="#79b791" d="M0 23h6v-4h6v4h8v-3h6v3h6v9H0z" />
+          <path fill="#7a573c" d="M0 27h32v5H0z" />
+          <path fill="#b7f397" d="M3 20h3v3H3zm20-3h3v3h-3z" />
+        </symbol>
+        <symbol id="icon-certain" viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="#8b5e3c" d="M3 3h24v26H3z" />
+          <path fill="#f1e5bd" d="M6 5h18v22H6z" />
+          <path fill="#7f6d4b" d="M9 9h12v2H9zm0 5h8v2H9zm0 5h5v2H9z" />
+          <path fill="#2d9d58" d="M14 20h3v3h3v-3h3v-3h3v6h-3v3h-3v3h-6v-3h-3v-3h3z" />
+        </symbol>
+        <symbol id="icon-gpt" viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="#b49ae8" d="M8 4h16v4h4v16h-4v4H8v-4H4V8h4z" />
+          <path fill="#312647" d="M10 8h12v4h4v8h-4v4H10v-4H8v-8h2z" />
+          <path fill="#f3ddff" d="M12 12h3v3h-3zm5 0h3v3h-3zm-5 6h8v2h-8z" />
+          <path fill="#b49ae8" d="M0 12h4v3H0zm28 0h4v3h-4zM0 19h4v3H0zm28 0h4v3h-4zM13 0h3v4h-3zm3 28h3v4h-3z" />
+        </symbol>
+        <symbol id="icon-crispr" viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="#61d8d8" d="M4 2h5v5h4v5H9v4H4v-4h3V9H4zm0 18h5v4h4v6H8v-4H4zm15-18h5v4h4v6h-5v-4h-4z" />
+          <path fill="#ed78b5" d="M19 2h5v5h-4v5h4v4h5v-4h-3V9h3V6h-5V2zM9 16h5v4h5v5h4v5h-5v-4h-4v-5H9zm10 0h5v4h-5z" />
+          <path fill="#f4f1de" d="M9 7h14v3H9zm0 12h14v3H9zm4 6h10v3H13z" />
+        </symbol>
+        <symbol id="icon-mesa" viewBox="0 0 32 32" shape-rendering="crispEdges">
+          <path fill="#7fc85b" d="M1 22h8v-5h6v5h5V12h6v10h5v10H1z" />
+          <path fill="#b56e45" d="M1 25h30v7H1zm9-8h5v5h-5zm10-5h6v10h-6z" />
+          <path fill="#e7a661" d="M11 25h3v3h-3zm11-9h2v4h-2zM5 27h4v2H5z" />
+          <path fill="#f4d35e" d="M22 2h7v7h-7z" />
+          <path fill="#8ecae6" d="M2 4h8v3H2zm3-2h7v2H5z" />
+        </symbol>
+      </defs>
+    </svg>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="mark" href="#top" id="top-link">
-          <span class="mark-ap">AP</span>
-          <span class="mark-name">Andrew Prakash</span>
+    <a class="skip-link" href="#main-content" id="skip-link">Skip to current screen</a>
+
+    <div class="world" id="app" data-time="day" data-motion="full">
+      <div class="world-scenery" aria-hidden="true">
+        <div class="sky"></div>
+        <div class="sun"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="cloud cloud-three"></div>
+        <div class="mountains mountains-back"></div>
+        <div class="mountains mountains-front"></div>
+        <div class="tree-line"></div>
+        <div class="ground"></div>
+      </div>
+      <div class="world-shade" aria-hidden="true"></div>
+
+      <main class="game-main" id="main-content" tabindex="-1">
+        <section class="screen home-screen" id="home-screen" data-screen="home" aria-labelledby="home-title">
+          <div class="home-content">
+            <header class="title-block">
+              <p class="version-label">Portfolio 2.0 · Survival mode</p>
+              <h1 class="game-logo" id="home-title" data-route-heading tabindex="-1">
+                <span>Andrew</span>
+                <span>Prakash</span>
+              </h1>
+              <p class="splash-text">Building measurable ML systems</p>
+              <p class="home-tagline">Computer Vision · ML/AI · Thapar Institute</p>
+            </header>
+
+            <nav class="main-menu" aria-label="Main menu">
+              <a class="mc-button mc-button-primary" href="#projects">Enter world</a>
+              <a class="mc-button" href="#about">Player profile</a>
+              <a class="mc-button" href="#advancements">Advancements</a>
+              <a class="mc-button" href="#contact">Contact</a>
+              <a class="text-menu-link" href="#options">Options</a>
+            </nav>
+
+            <footer class="home-footer">
+              <span>Five selected builds. One persistent world.</span>
+              <span>Esc goes back · No crafting table required</span>
+            </footer>
+          </div>
+        </section>
+
+        <section class="screen panel-screen" id="projects-screen" data-screen="projects" aria-labelledby="projects-title" hidden>
+          <header class="screen-header">
+            <p class="screen-kicker">Select a world</p>
+            <h2 class="screen-title" id="projects-title" data-route-heading tabindex="-1">Project inventory</h2>
+            <p class="screen-subtitle">Five builds selected for technical depth and real evidence.</p>
+          </header>
+          <div class="screen-body dark-panel" tabindex="0" role="region" aria-label="Scrollable content">
+            <div class="project-list" id="projects-list"></div>
+          </div>
+          <nav class="screen-actions" aria-label="Project actions">
+            <a class="mc-button" href="#home">Back to title</a>
+          </nav>
+        </section>
+
+        <section class="screen panel-screen" id="project-detail-screen" data-screen="project" aria-labelledby="project-detail-title" hidden>
+          <div class="screen-body dark-panel detail-scroll" tabindex="0" role="region" aria-label="Scrollable project details">
+            <article class="project-detail" id="project-detail"></article>
+          </div>
+          <nav class="screen-actions" aria-label="Project detail actions">
+            <a class="mc-button" href="#projects">Back to inventory</a>
+            <a class="mc-button" id="project-repo-link" href="https://github.com/AndrewPrakash1" target="_blank" rel="noopener noreferrer">Open repository</a>
+          </nav>
+        </section>
+
+        <section class="screen panel-screen" id="about-screen" data-screen="about" aria-labelledby="about-title" hidden>
+          <header class="screen-header">
+            <p class="screen-kicker">Player statistics</p>
+            <h2 class="screen-title" id="about-title" data-route-heading tabindex="-1">Andrew Prakash</h2>
+            <p class="screen-subtitle">Engineering student · Computer Vision · ML/AI</p>
+          </header>
+          <div class="screen-body dark-panel" tabindex="0" role="region" aria-label="Scrollable content">
+            <div class="about-grid" id="about-content"></div>
+          </div>
+          <nav class="screen-actions" aria-label="Profile actions">
+            <a class="mc-button" href="#home">Back to title</a>
+          </nav>
+        </section>
+
+        <section class="screen panel-screen" id="advancements-screen" data-screen="advancements" aria-labelledby="advancements-title" hidden>
+          <header class="screen-header">
+            <p class="screen-kicker">Progress saved</p>
+            <h2 class="screen-title" id="advancements-title" data-route-heading tabindex="-1">Advancements</h2>
+            <p class="screen-subtitle">Hackathon highlights and open-source contributions.</p>
+          </header>
+          <div class="screen-body dark-panel" tabindex="0" role="region" aria-label="Scrollable content">
+            <div class="advancement-list" id="advancements-list"></div>
+          </div>
+          <nav class="screen-actions" aria-label="Advancement actions">
+            <a class="mc-button" href="#home">Back to title</a>
+          </nav>
+        </section>
+
+        <section class="screen panel-screen" id="contact-screen" data-screen="contact" aria-labelledby="contact-title" hidden>
+          <header class="screen-header">
+            <p class="screen-kicker">Multiplayer</p>
+            <h2 class="screen-title" id="contact-title" data-route-heading tabindex="-1">Open a channel</h2>
+            <p class="screen-subtitle">Find Andrew around the web.</p>
+          </header>
+          <div class="screen-body contact-body" tabindex="0" role="region" aria-label="Scrollable contact book">
+            <div class="contact-book">
+              <section class="book-page book-intro" aria-labelledby="book-heading">
+                <p class="book-page-number">Page 1 of 2</p>
+                <svg class="book-emblem" aria-hidden="true"><use href="#icon-contact"></use></svg>
+                <h3 id="book-heading">Build something measurable</h3>
+                <p>Open to collaborations on computer vision and ML systems that have to be correct.</p>
+                <p>Pick a channel on the next page to start a conversation.</p>
+              </section>
+              <section class="book-page" aria-label="Contact links">
+                <p class="book-page-number">Page 2 of 2</p>
+                <div class="contact-links" id="contact-links"></div>
+              </section>
+            </div>
+          </div>
+          <nav class="screen-actions" aria-label="Contact actions">
+            <a class="mc-button" href="#home">Close book</a>
+          </nav>
+        </section>
+
+        <section class="screen panel-screen" id="options-screen" data-screen="options" aria-labelledby="options-title" hidden>
+          <header class="screen-header">
+            <p class="screen-kicker">Settings</p>
+            <h2 class="screen-title" id="options-title" data-route-heading tabindex="-1">Options</h2>
+            <p class="screen-subtitle">Tune the world to your preferences.</p>
+          </header>
+          <div class="screen-body options-body" tabindex="0" role="region" aria-label="Scrollable world options">
+            <div class="options-panel">
+              <div class="option-row">
+                <div>
+                  <h3>World time</h3>
+                  <p>Switch between daylight and a starless night sky.</p>
+                </div>
+                <button class="mc-button option-toggle" id="time-toggle" type="button" aria-pressed="false">Time: Day</button>
+              </div>
+              <div class="option-row">
+                <div>
+                  <h3>Motion</h3>
+                  <p>Control clouds, splash text, and screen transitions.</p>
+                </div>
+                <button class="mc-button option-toggle" id="motion-toggle" type="button" aria-pressed="false">Motion: Full</button>
+              </div>
+              <p class="options-note">Preferences are saved on this device when browser storage is available.</p>
+            </div>
+          </div>
+          <nav class="screen-actions" aria-label="Option actions">
+            <a class="mc-button" href="#home">Done</a>
+          </nav>
+        </section>
+      </main>
+
+      <nav class="hotbar" id="hotbar" aria-label="Game navigation" hidden>
+        <a href="#projects" data-nav="projects" aria-label="Projects">
+          <svg aria-hidden="true"><use href="#icon-projects"></use></svg>
+          <span>Projects</span>
         </a>
-        <nav class="nav" aria-label="Primary">
-          <button
-            class="nav-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="nav-list"
-          >
-            <span class="nav-toggle-label">Menu</span>
-            <span class="nav-toggle-bars" aria-hidden="true"></span>
-          </button>
-          <ul class="nav-list" id="nav-list"></ul>
-        </nav>
-        <div class="header-actions" id="header-actions"></div>
+        <a href="#about" data-nav="about" aria-label="Player profile">
+          <svg aria-hidden="true"><use href="#icon-player"></use></svg>
+          <span>Player</span>
+        </a>
+        <a href="#advancements" data-nav="advancements" aria-label="Advancements">
+          <svg aria-hidden="true"><use href="#icon-advancements"></use></svg>
+          <span>Badges</span>
+        </a>
+        <a href="#contact" data-nav="contact" aria-label="Contact">
+          <svg aria-hidden="true"><use href="#icon-contact"></use></svg>
+          <span>Contact</span>
+        </a>
+        <a href="#options" data-nav="options" aria-label="Options">
+          <svg aria-hidden="true"><use href="#icon-options"></use></svg>
+          <span>Options</span>
+        </a>
+      </nav>
+
+      <p class="escape-hint" id="escape-hint" hidden>Esc: Back</p>
+
+      <div class="boot" id="boot">
+        <div class="boot-status" role="status" aria-live="polite">
+          <p>Generating world</p>
+          <span id="boot-stage">Loading terrain · 0%</span>
+          <div class="boot-track" aria-hidden="true"><div id="boot-progress"></div></div>
+          <small>Tip: every project is a world worth exploring</small>
+        </div>
+        <button class="boot-skip" id="boot-skip" type="button">Click to skip</button>
       </div>
-    </header>
 
-    <main id="main">
-      <section class="hero" id="top">
-        <p class="eyebrow" id="hero-eyebrow"></p>
-        <h1 class="display" id="hero-display"></h1>
-        <p class="lede" id="hero-lede"></p>
-        <p class="hero-badge-row" id="hero-badge-row"></p>
-        <ul class="skill-row" id="skill-row"></ul>
-        <div class="hero-cta" id="hero-cta"></div>
-      </section>
-
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker-track" id="ticker-track"></div>
+      <div class="site-error" id="site-error" role="alert" hidden>
+        <p>World data could not load.</p>
+        <button class="mc-button" id="retry-button" type="button">Reload world</button>
       </div>
+    </div>
 
-      <section class="block" id="highlights">
-        <header class="block-head">
-          <h2><span>Highlights</span></h2>
-          <p>Hackathon finalist.</p>
-        </header>
-        <div class="highlights-list" id="highlights-list"></div>
-      </section>
-
-      <section class="block" id="papers">
-        <header class="block-head">
-          <h2><span>Papers</span></h2>
-          <p>From-scratch implementations of models and course algorithms.</p>
-        </header>
-        <ol class="prize-list" id="papers-list"></ol>
-      </section>
-
-      <section class="block" id="projects">
-        <header class="block-head">
-          <h2><span>Projects</span></h2>
-          <p>Selected repositories. One line each, from the source READMEs.</p>
-        </header>
-        <div class="card-grid" id="projects-list"></div>
-      </section>
-
-      <section class="block" id="open-source">
-        <header class="block-head">
-          <h2><span>Open source</span></h2>
-          <p>Contributions currently in review.</p>
-        </header>
-        <div class="oss-list" id="oss-list"></div>
-      </section>
-
-      <section class="block" id="writing">
-        <header class="block-head">
-          <h2><span>Writing</span></h2>
-          <p>Posts and notes.</p>
-        </header>
-        <div class="writing-list" id="writing-list"></div>
-      </section>
-
-      <section class="block" id="compete">
-        <header class="block-head">
-          <h2><span>Compete</span></h2>
-          <p>Competitive programming solutions.</p>
-        </header>
-        <div class="compete-grid" id="compete-grid"></div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <p class="footer-mark">Andrew Prakash</p>
-        <ul class="footer-links" id="footer-links"></ul>
+    <noscript>
+      <style>.boot{display:none}</style>
+      <div class="noscript-message">
+        JavaScript is required for the game interface. View Andrew's projects on
+        <a href="https://github.com/AndrewPrakash1">GitHub</a>.
       </div>
-    </footer>
+    </noscript>
 
     <script src="js/main.js" defer></script>
   </body>
