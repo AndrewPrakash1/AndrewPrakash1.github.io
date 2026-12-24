@@ -1,293 +1,540 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Andrew Prakash | ML Engineer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0708" />
+    <script>
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark") t = "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "dark" ? "#0a0708" : "#faf6f5");
+      })();
+    </script>
+    <title>Andrew Prakash · Electronics &amp; VLSI, Thapar</title>
     <meta
       name="description"
-      content="Andrew Prakash builds measurable computer vision and machine learning systems. Explore five selected projects in a Minecraft-inspired portfolio."
+      content="Andrew Prakash — 2nd-year B.Tech student in Electronics &amp; VLSI Engineering at Thapar Institute. Multi-agent RL, mechanistic interpretability, on-device LLM inference, and computer vision."
     />
-    <meta name="theme-color" content="#17281d" />
-    <meta property="og:title" content="Andrew Prakash | ML Engineer" />
+    <meta property="og:title" content="Andrew Prakash" />
     <meta
       property="og:description"
-      content="Computer vision, verifiable reasoning, and machine learning systems, presented as a playable world."
+      content="Electronics &amp; VLSI Engineering at Thapar. Research interests in multi-agent RL, mechanistic interpretability, edge LLM inference, and computer vision."
     />
+    <meta property="og:url" content="https://andrewprakash1.github.io/" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://andrewprakash1.github.io" />
+    <meta property="og:image" content="https://andrewprakash1.github.io/assets/img/profile.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://andrewprakash1.github.io/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=20261104-1" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Andrew Prakash",
+        "url": "https://andrewprakash1.github.io",
+        "image": "https://andrewprakash1.github.io/assets/img/profile.jpg",
+        "email": "mailto:andrewb2506@gmail.com",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Thapar Institute of Engineering and Technology",
+          "url": "https://www.thapar.edu/"
+        },
+        "knowsAbout": [
+          "Multi-agent reinforcement learning",
+          "Mechanistic interpretability",
+          "On-device LLM inference",
+          "Computer vision"
+        ],
+        "sameAs": [
+          "https://github.com/AndrewPrakash1",
+          "https://www.linkedin.com/in/andrew-prakash-2687a2242",
+          "https://x.com/AndrewBenj71771",
+          "https://andrewpraks.substack.com",
+          "https://codeforces.com/profile/Vectorique_2506"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <symbol id="icon-projects" viewBox="0 0 32 32" shape-rendering="crispEdges">
-          <path fill="currentColor" d="M4 6h10v4H4zm14 0h10v4H18zM4 14h10v4H4zm14 0h10v4H18zM4 22h10v4H4zm14 0h10v4H18z" />
-          <path fill="currentColor" d="M2 4h14v2H2zm14 0h14v2H16zM2 12h14v2H2zm14 0h14v2H16zM2 20h14v2H2zm14 0h14v2H16z" />
-        </symbol>
-        <symbol id="icon-player" viewBox="0 0 32 32" shape-rendering="crispEdges">
-          <path fill="currentColor" d="M10 2h12v4h4v12h-4v4H10v-4H6V6h4z" />
-          <path fill="#253427" d="M10 10h4v4h-4zm8 0h4v4h-4zm-6 8h8v2h-8z" />
-          <path fill="currentColor" d="M4 26h24v4H4z" />
-        </symbol>
-        <symbol id="icon-advancements" viewBox="0 0 32 32" shape-rendering="crispEdges">
-          <path fill="currentColor" d="M6 2h20v4h4v10h-4v4h-6v4h4v4h4v4H4v-4h4v-4h4v-4H6v-4H2V6h4z" />
-          <path fill="#4a3d12" d="M10 6h12v10h-4v4h-4v-4h-4z" />
-        </symbol>
-        <symbol id="icon-contact" viewBox="0 0 32 32" shape-rendering="crispEdges">
-          <path fill="currentColor" d="M2 4h28v22H2z" />
-          <path fill="#2d332b" d="M4 6h24v4L16 20 4 10zm0 8 10 8h4l10-8v10H4z" />
-        </symbol>
-        <symbol id="icon-options" viewBox="0 0 32 32" shape-rendering="crispEdges">
-          <path fill="currentColor" d="M12 2h8v4h4V4h4v4h-4v4h4v8h-4v4h4v4h-4v-4h-4v4h-8v-4H8v4H4v-4h4v-4H4v-8h4V8H4V4h4v2h4zm0 10v8h8v-8z" />
-        </symbol>
-        <symbol id="icon-arrow" viewBox="0 0 32 32" shape-rendering="crispEdges">
-          <path fill="currentColor" d="M4 14h16V6h4v4h4v4h4v4h-4v4h-4v4h-4v-8H4z" />
-        </symbol>
-        <symbol id="icon-onepass" viewBox="0 0 32 32" shape-rendering="crispEdges">
-          <path fill="#d8e2e5" d="M2 4h8v3H2zm20 0h8v3h-8zM5 2h3v6H5zm19 0h3v6h-3zM9 7h14v3H9zm4 3h6v6h-6z" />
-          <path fill="#56cfe1" d="M13 12h6v5h-6z" />
-          <path fill="#263238" d="M14 13h4v3h-4z" />
-          <path fill="#79b791" d="M0 23h6v-4h6v4h8v-3h6v3h6v9H0z" />
-          <path fill="#7a573c" d="M0 27h32v5H0z" />
-          <path fill="#b7f397" d="M3 20h3v3H3zm20-3h3v3h-3z" />
-        </symbol>
-        <symbol id="icon-certain" viewBox="0 0 32 32" shape-rendering="crispEdges">
-          <path fill="#8b5e3c" d="M3 3h24v26H3z" />
-          <path fill="#f1e5bd" d="M6 5h18v22H6z" />
-          <path fill="#7f6d4b" d="M9 9h12v2H9zm0 5h8v2H9zm0 5h5v2H9z" />
-          <path fill="#2d9d58" d="M14 20h3v3h3v-3h3v-3h3v6h-3v3h-3v3h-6v-3h-3v-3h3z" />
-        </symbol>
-        <symbol id="icon-gpt" viewBox="0 0 32 32" shape-rendering="crispEdges">
-          <path fill="#b49ae8" d="M8 4h16v4h4v16h-4v4H8v-4H4V8h4z" />
-          <path fill="#312647" d="M10 8h12v4h4v8h-4v4H10v-4H8v-8h2z" />
-          <path fill="#f3ddff" d="M12 12h3v3h-3zm5 0h3v3h-3zm-5 6h8v2h-8z" />
-          <path fill="#b49ae8" d="M0 12h4v3H0zm28 0h4v3h-4zM0 19h4v3H0zm28 0h4v3h-4zM13 0h3v4h-3zm3 28h3v4h-3z" />
-        </symbol>
-        <symbol id="icon-crispr" viewBox="0 0 32 32" shape-rendering="crispEdges">
-          <path fill="#61d8d8" d="M4 2h5v5h4v5H9v4H4v-4h3V9H4zm0 18h5v4h4v6H8v-4H4zm15-18h5v4h4v6h-5v-4h-4z" />
-          <path fill="#ed78b5" d="M19 2h5v5h-4v5h4v4h5v-4h-3V9h3V6h-5V2zM9 16h5v4h5v5h4v5h-5v-4h-4v-5H9zm10 0h5v4h-5z" />
-          <path fill="#f4f1de" d="M9 7h14v3H9zm0 12h14v3H9zm4 6h10v3H13z" />
-        </symbol>
-        <symbol id="icon-mesa" viewBox="0 0 32 32" shape-rendering="crispEdges">
-          <path fill="#7fc85b" d="M1 22h8v-5h6v5h5V12h6v10h5v10H1z" />
-          <path fill="#b56e45" d="M1 25h30v7H1zm9-8h5v5h-5zm10-5h6v10h-6z" />
-          <path fill="#e7a661" d="M11 25h3v3h-3zm11-9h2v4h-2zM5 27h4v2H5z" />
-          <path fill="#f4d35e" d="M22 2h7v7h-7z" />
-          <path fill="#8ecae6" d="M2 4h8v3H2zm3-2h7v2H5z" />
-        </symbol>
-      </defs>
-    </svg>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <a class="skip-link" href="#main-content" id="skip-link">Skip to current screen</a>
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="Andrew Prakash — home">
+          <span class="brand-name">Andrew Prakash</span>
+          <span class="brand-tamil" lang="ta">ஆண்ட்ரூ பிரகாஷ்</span>
+        </a>
 
-    <div class="world" id="app" data-time="day" data-motion="full">
-      <div class="world-scenery" aria-hidden="true">
-        <div class="sky"></div>
-        <div class="sun"></div>
-        <div class="cloud cloud-one"></div>
-        <div class="cloud cloud-two"></div>
-        <div class="cloud cloud-three"></div>
-        <div class="mountains mountains-back"></div>
-        <div class="mountains mountains-front"></div>
-        <div class="tree-line"></div>
-        <div class="ground"></div>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a class="nav-link active" href="./">Home</a>
+          <a class="nav-link" href="research.html">Research</a>
+          <a class="nav-link" href="projects.html">Projects</a>
+          <a class="nav-link" href="writing.html">Writing</a>
+          <a
+            class="nav-link"
+            href="assets/Andrew_Prakash_CV.pdf"
+            target="_blank"
+            rel="noopener"
+            >CV</a
+          >
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2" x2="12" y2="4" />
+              <line x1="12" y1="20" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4" y2="12" />
+              <line x1="20" y1="12" x2="22" y2="12" />
+              <line x1="6.34" y1="17.66" x2="4.93" y2="19.07" />
+              <line x1="19.07" y1="4.93" x2="17.66" y2="6.34" />
+            </svg>
+          </button>
+        </nav>
       </div>
-      <div class="world-shade" aria-hidden="true"></div>
+    </header>
 
-      <main class="game-main" id="main-content" tabindex="-1">
-        <section class="screen home-screen" id="home-screen" data-screen="home" aria-labelledby="home-title">
-          <div class="home-content">
-            <header class="title-block">
-              <p class="version-label">Portfolio 2.0 · Survival mode</p>
-              <h1 class="game-logo" id="home-title" data-route-heading tabindex="-1">
-                <span>Andrew</span>
-                <span>Prakash</span>
-              </h1>
-              <p class="splash-text">Building measurable ML systems</p>
-              <p class="home-tagline">Computer Vision · ML/AI · Thapar Institute</p>
-            </header>
-
-            <nav class="main-menu" aria-label="Main menu">
-              <a class="mc-button mc-button-primary" href="#projects">Enter world</a>
-              <a class="mc-button" href="#about">Player profile</a>
-              <a class="mc-button" href="#advancements">Advancements</a>
-              <a class="mc-button" href="#contact">Contact</a>
-              <a class="text-menu-link" href="#options">Options</a>
-            </nav>
-
-            <footer class="home-footer">
-              <span>Five selected builds. One persistent world.</span>
-              <span>Esc goes back · No crafting table required</span>
-            </footer>
+    <main class="main-content" id="main">
+      <div class="container home">
+        <section class="hero" id="about" aria-labelledby="hero-name">
+          <div class="hero-text">
+            <p class="hero-eyebrow">Electronics &amp; VLSI · Machine learning</p>
+            <h1 class="hero-name" id="hero-name">Andrew Prakash</h1>
+            <p class="hero-name-native" lang="ta">ஆண்ட்ரூ பிரகாஷ்</p>
+            <p class="hero-role">
+              2nd-year B.Tech, Electronics &amp; VLSI Engineering at
+              <a href="https://www.thapar.edu/" target="_blank" rel="noopener"
+                >Thapar Institute of Engineering &amp; Technology</a
+              >
+              <span class="muted">· 2025–2029</span>
+            </p>
+            <p class="hero-bio">
+              I work on <strong>multi-agent reinforcement learning</strong> (credit
+              assignment in variable-population teams),
+              <strong>mechanistic interpretability</strong> of language models,
+              <strong>efficient on-device LLM inference</strong>, and
+              <strong>computer vision</strong>. Open to research collaborations in
+              those areas.
+            </p>
+            <ul class="social-links">
+              <li>
+                <a
+                  class="social-link social-link-text"
+                  href="assets/Andrew_Prakash_CV.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Curriculum vitae (PDF)"
+                >
+                  <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6M8 13h8M8 17h5" />
+                  </svg>
+                  <span>CV</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="social-link social-link-text"
+                  href="mailto:andrewb2506@gmail.com"
+                  aria-label="Email andrewb2506@gmail.com"
+                >
+                  <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-10 6L2 7" />
+                  </svg>
+                  <span>Email</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="social-link"
+                  href="https://github.com/AndrewPrakash1"
+                  target="_blank"
+                  rel="noopener"
+                  title="GitHub"
+                  aria-label="GitHub"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="social-link"
+                  href="https://www.linkedin.com/in/andrew-prakash-2687a2242"
+                  target="_blank"
+                  rel="noopener"
+                  title="LinkedIn"
+                  aria-label="LinkedIn"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="social-link"
+                  href="https://x.com/AndrewBenj71771"
+                  target="_blank"
+                  rel="noopener"
+                  title="X"
+                  aria-label="X (Twitter)"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.931ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="social-link"
+                  href="https://andrewpraks.substack.com"
+                  target="_blank"
+                  rel="noopener"
+                  title="Substack"
+                  aria-label="Substack"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="social-link"
+                  href="https://codeforces.com/profile/Vectorique_2506"
+                  target="_blank"
+                  rel="noopener"
+                  title="Codeforces"
+                  aria-label="Codeforces"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4.5 7.5H7v12H4.5zm6.75-4.5h2.5v16.5h-2.5zM18 11h2.5v9H18z" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="hero-photo">
+            <img
+              class="hero-photo-img"
+              src="assets/img/profile.jpg"
+              alt="Portrait of Andrew Prakash (monochrome placeholder until final photo)"
+              width="220"
+              height="220"
+              loading="eager"
+            />
           </div>
         </section>
 
-        <section class="screen panel-screen" id="projects-screen" data-screen="projects" aria-labelledby="projects-title" hidden>
-          <header class="screen-header">
-            <p class="screen-kicker">Select a world</p>
-            <h2 class="screen-title" id="projects-title" data-route-heading tabindex="-1">Project inventory</h2>
-            <p class="screen-subtitle">Five builds selected for technical depth and real evidence.</p>
-          </header>
-          <div class="screen-body dark-panel" tabindex="0" role="region" aria-label="Scrollable content">
-            <div class="project-list" id="projects-list"></div>
+        <section class="section" id="news" aria-labelledby="news-heading">
+          <div class="section-head">
+            <h2 id="news-heading">News</h2>
           </div>
-          <nav class="screen-actions" aria-label="Project actions">
-            <a class="mc-button" href="#home">Back to title</a>
-          </nav>
+          <ul class="news-list">
+            <li class="news-item">
+              <span class="news-date">2026</span>
+              <span class="news-text"
+                >Gave a <strong>RAG workshop</strong> at
+                <strong>DevFest 2026</strong> as a Google Developer Groups member.</span
+              >
+            </li>
+            <li class="news-item">
+              <span class="news-date">2026</span>
+              <span class="news-text"
+                ><strong>Top 10 / finalist</strong> at the
+                <strong>Snapdragon Multiverse Hackathon</strong> with
+                <a href="https://github.com/AndrewPrakash1/Rover" target="_blank" rel="noopener"
+                  >Sentinel Rover / H.A.R.D.</a
+                >
+                — edge hazard detection across phone NPU, Copilot+ PC, and Arduino UNO
+                Q.</span
+              >
+            </li>
+            <li class="news-item">
+              <span class="news-date">2026</span>
+              <span class="news-text"
+                >Open-source contributor to
+                <a href="https://github.com/sktime/sktime/pull/11514" target="_blank" rel="noopener"
+                  >sktime</a
+                >
+                (preserve pretrained forecaster state through tuner clone /
+                <code>set_params</code>).</span
+              >
+            </li>
+            <li class="news-item">
+              <span class="news-date">2026</span>
+              <span class="news-text"
+                ><strong>GSSoC</strong> contributor; continuing open-source work across
+                ML tooling and research code.</span
+              >
+            </li>
+            <li class="news-item news-extra is-hidden">
+              <span class="news-date">2025</span>
+              <span class="news-text"
+                >Began B.Tech in Electronics &amp; VLSI Engineering at
+                <strong>Thapar Institute of Engineering &amp; Technology</strong>
+                (2025–2029).</span
+              >
+            </li>
+          </ul>
+          <button type="button" class="show-more" id="news-show-more">Show more</button>
         </section>
 
-        <section class="screen panel-screen" id="project-detail-screen" data-screen="project" aria-labelledby="project-detail-title" hidden>
-          <div class="screen-body dark-panel detail-scroll" tabindex="0" role="region" aria-label="Scrollable project details">
-            <article class="project-detail" id="project-detail"></article>
+        <section class="section" id="research" aria-labelledby="research-heading">
+          <div class="section-head">
+            <h2 id="research-heading">Research</h2>
+            <a class="section-link" href="research.html">All interests →</a>
           </div>
-          <nav class="screen-actions" aria-label="Project detail actions">
-            <a class="mc-button" href="#projects">Back to inventory</a>
-            <a class="mc-button" id="project-repo-link" href="https://github.com/AndrewPrakash1" target="_blank" rel="noopener noreferrer">Open repository</a>
-          </nav>
+          <ul class="interest-list">
+            <li class="interest-item">
+              <h3 class="interest-title">Multi-agent reinforcement learning</h3>
+              <p class="interest-body">
+                Current direction: credit assignment in teams whose population size
+                changes over an episode — how to attribute return when agents enter and
+                leave, without assuming a fixed joint-action space.
+              </p>
+            </li>
+            <li class="interest-item">
+              <h3 class="interest-title">Mechanistic interpretability</h3>
+              <p class="interest-body">
+                Locating where post-training decisions live in the residual stream. In
+                <a
+                  href="https://github.com/AndrewPrakash1/model-diff-interp"
+                  target="_blank"
+                  rel="noopener"
+                  >model-diff-interp</a
+                >, residual patching at layer 22 recovers
+                <strong>94.5%</strong> of the next-token KL gap between Qwen2.5-0.5B base
+                and instruct.
+              </p>
+            </li>
+            <li class="interest-item">
+              <h3 class="interest-title">On-device LLM inference</h3>
+              <p class="interest-body">
+                Measuring what survives distillation and 4-bit quantisation on real edge
+                hardware. DeepSeek-R1-Distill-Qwen-1.5B (Q4_K_M) on a Raspberry Pi 5
+                reaches <strong>12.3 tok/s</strong> at about
+                <strong>2.1 GB</strong> peak RAM.
+              </p>
+            </li>
+          </ul>
         </section>
 
-        <section class="screen panel-screen" id="about-screen" data-screen="about" aria-labelledby="about-title" hidden>
-          <header class="screen-header">
-            <p class="screen-kicker">Player statistics</p>
-            <h2 class="screen-title" id="about-title" data-route-heading tabindex="-1">Andrew Prakash</h2>
-            <p class="screen-subtitle">Engineering student · Computer Vision · ML/AI</p>
-          </header>
-          <div class="screen-body dark-panel" tabindex="0" role="region" aria-label="Scrollable content">
-            <div class="about-grid" id="about-content"></div>
+        <section class="section" id="projects" aria-labelledby="projects-heading">
+          <div class="section-head">
+            <h2 id="projects-heading">Selected projects</h2>
+            <a class="section-link" href="projects.html">All projects →</a>
           </div>
-          <nav class="screen-actions" aria-label="Profile actions">
-            <a class="mc-button" href="#home">Back to title</a>
-          </nav>
-        </section>
-
-        <section class="screen panel-screen" id="advancements-screen" data-screen="advancements" aria-labelledby="advancements-title" hidden>
-          <header class="screen-header">
-            <p class="screen-kicker">Progress saved</p>
-            <h2 class="screen-title" id="advancements-title" data-route-heading tabindex="-1">Advancements</h2>
-            <p class="screen-subtitle">Hackathon highlights and open-source contributions.</p>
-          </header>
-          <div class="screen-body dark-panel" tabindex="0" role="region" aria-label="Scrollable content">
-            <div class="advancement-list" id="advancements-list"></div>
-          </div>
-          <nav class="screen-actions" aria-label="Advancement actions">
-            <a class="mc-button" href="#home">Back to title</a>
-          </nav>
-        </section>
-
-        <section class="screen panel-screen" id="contact-screen" data-screen="contact" aria-labelledby="contact-title" hidden>
-          <header class="screen-header">
-            <p class="screen-kicker">Multiplayer</p>
-            <h2 class="screen-title" id="contact-title" data-route-heading tabindex="-1">Open a channel</h2>
-            <p class="screen-subtitle">Find Andrew around the web.</p>
-          </header>
-          <div class="screen-body contact-body" tabindex="0" role="region" aria-label="Scrollable contact book">
-            <div class="contact-book">
-              <section class="book-page book-intro" aria-labelledby="book-heading">
-                <p class="book-page-number">Page 1 of 2</p>
-                <svg class="book-emblem" aria-hidden="true"><use href="#icon-contact"></use></svg>
-                <h3 id="book-heading">Build something measurable</h3>
-                <p>Open to collaborations on computer vision and ML systems that have to be correct.</p>
-                <p>Pick a channel on the next page to start a conversation.</p>
-              </section>
-              <section class="book-page" aria-label="Contact links">
-                <p class="book-page-number">Page 2 of 2</p>
-                <div class="contact-links" id="contact-links"></div>
-              </section>
-            </div>
-          </div>
-          <nav class="screen-actions" aria-label="Contact actions">
-            <a class="mc-button" href="#home">Close book</a>
-          </nav>
-        </section>
-
-        <section class="screen panel-screen" id="options-screen" data-screen="options" aria-labelledby="options-title" hidden>
-          <header class="screen-header">
-            <p class="screen-kicker">Settings</p>
-            <h2 class="screen-title" id="options-title" data-route-heading tabindex="-1">Options</h2>
-            <p class="screen-subtitle">Tune the world to your preferences.</p>
-          </header>
-          <div class="screen-body options-body" tabindex="0" role="region" aria-label="Scrollable world options">
-            <div class="options-panel">
-              <div class="option-row">
-                <div>
-                  <h3>World time</h3>
-                  <p>Switch between daylight and a starless night sky.</p>
-                </div>
-                <button class="mc-button option-toggle" id="time-toggle" type="button" aria-pressed="false">Time: Day</button>
+          <ul class="project-list">
+            <li class="project-item">
+              <h3 class="project-title">
+                <a
+                  href="https://github.com/AndrewPrakash1/model-diff-interp"
+                  target="_blank"
+                  rel="noopener"
+                  >model-diff-interp</a
+                >
+              </h3>
+              <p class="project-body">
+                Residual patching on Qwen2.5-0.5B base vs instruct: layer-22 residual
+                closes 94.5% of the next-token KL gap.
+              </p>
+              <div class="project-meta">
+                <span class="badge">Interpretability</span>
+                <span class="metric">94.5% KL recovery @ L22</span>
+                <a
+                  class="chip-link"
+                  href="https://github.com/AndrewPrakash1/model-diff-interp"
+                  target="_blank"
+                  rel="noopener"
+                  >Code</a
+                >
               </div>
-              <div class="option-row">
-                <div>
-                  <h3>Motion</h3>
-                  <p>Control clouds, splash text, and screen transitions.</p>
-                </div>
-                <button class="mc-button option-toggle" id="motion-toggle" type="button" aria-pressed="false">Motion: Full</button>
+            </li>
+            <li class="project-item">
+              <h3 class="project-title">
+                <a
+                  href="https://github.com/AndrewPrakash1/deepseek-r1-distill-pi5"
+                  target="_blank"
+                  rel="noopener"
+                  >deepseek-r1-distill-pi5</a
+                >
+              </h3>
+              <p class="project-body">
+                DeepSeek-R1-Distill-Qwen-1.5B (Q4_K_M) on Raspberry Pi 5: 12.3 t/s
+                generation at ~2.1 GB peak RAM.
+              </p>
+              <div class="project-meta">
+                <span class="badge">Edge inference</span>
+                <span class="metric">12.3 tok/s · ~2.1 GB RSS</span>
+                <a
+                  class="chip-link"
+                  href="https://github.com/AndrewPrakash1/deepseek-r1-distill-pi5"
+                  target="_blank"
+                  rel="noopener"
+                  >Code</a
+                >
               </div>
-              <p class="options-note">Preferences are saved on this device when browser storage is available.</p>
-            </div>
-          </div>
-          <nav class="screen-actions" aria-label="Option actions">
-            <a class="mc-button" href="#home">Done</a>
-          </nav>
+            </li>
+            <li class="project-item">
+              <h3 class="project-title">
+                <a
+                  href="https://github.com/AndrewPrakash1/drone-video-3d"
+                  target="_blank"
+                  rel="noopener"
+                  >OnePass</a
+                >
+              </h3>
+              <p class="project-body">
+                Single-pass drone video → georeferenced, measurable 3D; proxy mission
+                recovers a known 20.0 m length within 1 m / 5%.
+              </p>
+              <div class="project-meta">
+                <span class="badge">Computer vision</span>
+                <span class="metric">20.0 m ±1 m / 5%</span>
+                <a
+                  class="chip-link"
+                  href="https://github.com/AndrewPrakash1/drone-video-3d"
+                  target="_blank"
+                  rel="noopener"
+                  >Code</a
+                >
+              </div>
+            </li>
+            <li class="project-item">
+              <h3 class="project-title">
+                <a href="https://github.com/AndrewPrakash1/Bios-Ps4" target="_blank" rel="noopener"
+                  >TouchTrace</a
+                >
+              </h3>
+              <p class="project-body">
+                Egocentric hand tracking (BIOS V2, PS4): composite detection 96%
+                precision / 97% recall, 0 identity switches. Team project — credit to the
+                full BIOS PS4 team.
+              </p>
+              <div class="project-meta">
+                <span class="badge">Computer vision</span>
+                <span class="badge">Team</span>
+                <span class="metric">96% P · 97% R · 0 ID switches</span>
+                <a
+                  class="chip-link"
+                  href="https://github.com/AndrewPrakash1/Bios-Ps4"
+                  target="_blank"
+                  rel="noopener"
+                  >Code</a
+                >
+              </div>
+            </li>
+          </ul>
         </section>
-      </main>
 
-      <nav class="hotbar" id="hotbar" aria-label="Game navigation" hidden>
-        <a href="#projects" data-nav="projects" aria-label="Projects">
-          <svg aria-hidden="true"><use href="#icon-projects"></use></svg>
-          <span>Projects</span>
-        </a>
-        <a href="#about" data-nav="about" aria-label="Player profile">
-          <svg aria-hidden="true"><use href="#icon-player"></use></svg>
-          <span>Player</span>
-        </a>
-        <a href="#advancements" data-nav="advancements" aria-label="Advancements">
-          <svg aria-hidden="true"><use href="#icon-advancements"></use></svg>
-          <span>Badges</span>
-        </a>
-        <a href="#contact" data-nav="contact" aria-label="Contact">
-          <svg aria-hidden="true"><use href="#icon-contact"></use></svg>
-          <span>Contact</span>
-        </a>
-        <a href="#options" data-nav="options" aria-label="Options">
-          <svg aria-hidden="true"><use href="#icon-options"></use></svg>
-          <span>Options</span>
-        </a>
-      </nav>
+        <section class="section" id="writing" aria-labelledby="writing-heading">
+          <div class="section-head">
+            <h2 id="writing-heading">Writing</h2>
+            <a class="section-link" href="writing.html">All posts →</a>
+          </div>
+          <ul class="writing-list">
+            <li class="writing-item">
+              <h3 class="writing-title">
+                <a
+                  href="https://andrewpraks.substack.com/p/terrible-is-a-gross-understatement"
+                  target="_blank"
+                  rel="noopener"
+                  >Terrible is a gross understatement of AI development in India</a
+                >
+              </h3>
+              <p class="writing-body">
+                On sovereign-AI incentives, hosting businesses, and greedy algorithms in
+                India’s AI push.
+              </p>
+              <div class="writing-meta">
+                <span class="metric">Nov 2026 · Substack</span>
+              </div>
+            </li>
+            <li class="writing-item">
+              <h3 class="writing-title">
+                <a
+                  href="https://andrewpraks.substack.com/p/trustworthy-3d-hand-motion-from-egocentric"
+                  target="_blank"
+                  rel="noopener"
+                  >Trustworthy 3D hand motion from egocentric factory video</a
+                >
+              </h3>
+              <p class="writing-body">
+                How the BIOS hackathon team built TouchTrace — a hand-tracking pipeline
+                that rates its own accuracy.
+              </p>
+              <div class="writing-meta">
+                <span class="metric">Nov 2026 · Substack</span>
+              </div>
+            </li>
+          </ul>
+        </section>
 
-      <p class="escape-hint" id="escape-hint" hidden>Esc: Back</p>
-
-      <div class="boot" id="boot">
-        <div class="boot-status" role="status" aria-live="polite">
-          <p>Generating world</p>
-          <span id="boot-stage">Loading terrain · 0%</span>
-          <div class="boot-track" aria-hidden="true"><div id="boot-progress"></div></div>
-          <small>Tip: every project is a world worth exploring</small>
-        </div>
-        <button class="boot-skip" id="boot-skip" type="button">Click to skip</button>
+        <section class="section" id="education" aria-labelledby="edu-heading">
+          <div class="section-head">
+            <h2 id="edu-heading">Education</h2>
+          </div>
+          <ul class="edu-list">
+            <li class="edu-item">
+              <div>
+                <p class="edu-school">Thapar Institute of Engineering &amp; Technology</p>
+                <p class="edu-body">
+                  B.Tech, Electronics &amp; VLSI Engineering
+                </p>
+              </div>
+              <span class="edu-when">2025 – 2029</span>
+            </li>
+          </ul>
+        </section>
       </div>
+    </main>
 
-      <div class="site-error" id="site-error" role="alert" hidden>
-        <p>World data could not load.</p>
-        <button class="mc-button" id="retry-button" type="button">Reload world</button>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Andrew Prakash</span>
+        <span><a href="mailto:andrewb2506@gmail.com">andrewb2506@gmail.com</a></span>
       </div>
-    </div>
+    </footer>
 
-    <noscript>
-      <style>.boot{display:none}</style>
-      <div class="noscript-message">
-        JavaScript is required for the game interface. View Andrew's projects on
-        <a href="https://github.com/AndrewPrakash1">GitHub</a>.
-      </div>
-    </noscript>
-
-    <script src="js/main.js?v=20261104-1" defer></script>
+    <script src="js/site.js" defer></script>
   </body>
 </html>

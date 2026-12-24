@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0708" />
+    <script>
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark") t = "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "dark" ? "#0a0708" : "#faf6f5");
+      })();
+    </script>
+    <title>Projects · Andrew Prakash</title>
+    <meta
+      name="description"
+      content="Selected projects by Andrew Prakash — interpretability, edge LLMs, CRISPR-Ops, Mesa Island, VeriLoop, OnePass, TouchTrace, GutGraph, and Rover."
+    />
+    <link rel="canonical" href="https://andrewprakash1.github.io/projects.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="Andrew Prakash — home">
+          <span class="brand-name">Andrew Prakash</span>
+          <span class="brand-tamil" lang="ta">ஆண்ட்ரூ பிரகாஷ்</span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a class="nav-link" href="./">Home</a>
+          <a class="nav-link" href="research.html">Research</a>
+          <a class="nav-link active" href="projects.html">Projects</a>
+          <a class="nav-link" href="writing.html">Writing</a>
+          <a class="nav-link" href="assets/Andrew_Prakash_CV.pdf" target="_blank" rel="noopener">CV</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2" x2="12" y2="4" />
+              <line x1="12" y1="20" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4" y2="12" />
+              <line x1="20" y1="12" x2="22" y2="12" />
+              <line x1="6.34" y1="17.66" x2="4.93" y2="19.07" />
+              <line x1="19.07" y1="4.93" x2="17.66" y2="6.34" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content" id="main">
+      <div class="container page">
+        <header class="page-header">
+          <h1 class="page-title">Projects</h1>
+          <p class="page-subtitle">
+            One-line results mirror the public profile README. Full methods and caveats live
+            in each repository.
+          </p>
+        </header>
+
+        <ul class="project-list">
+          <li class="project-item" id="model-diff-interp">
+            <h2 class="project-title">
+              <a
+                href="https://github.com/AndrewPrakash1/model-diff-interp"
+                target="_blank"
+                rel="noopener"
+                >model-diff-interp</a
+              >
+            </h2>
+            <p class="project-body">
+              Residual patching on Qwen2.5-0.5B base vs instruct: layer-22 residual closes
+              94.5% of the next-token KL gap.
+            </p>
+            <div class="project-meta">
+              <span class="badge">Interpretability</span>
+              <span class="metric">94.5% KL recovery @ L22 · 90% top-1 match</span>
+              <a
+                class="chip-link"
+                href="https://github.com/AndrewPrakash1/model-diff-interp"
+                target="_blank"
+                rel="noopener"
+                >Code</a
+              >
+            </div>
+          </li>
+
+          <li class="project-item" id="deepseek-r1-distill-pi5">
+            <h2 class="project-title">
+              <a
+                href="https://github.com/AndrewPrakash1/deepseek-r1-distill-pi5"
+                target="_blank"
+                rel="noopener"
+                >deepseek-r1-distill-pi5</a
+              >
+            </h2>
+            <p class="project-body">
+              DeepSeek-R1-Distill-Qwen-1.5B (Q4_K_M) on Raspberry Pi 5: 12.3 t/s generation
+              at ~2.1 GB peak RAM.
+            </p>
+            <div class="project-meta">
+              <span class="badge">Edge inference</span>
+              <span class="metric">12.31 tok/s (2 threads) · 2.07–2.12 GB RSS</span>
+              <a
+                class="chip-link"
+                href="https://github.com/AndrewPrakash1/deepseek-r1-distill-pi5"
+                target="_blank"
+                rel="noopener"
+                >Code</a
+              >
+            </div>
+          </li>
+
+          <li class="project-item" id="crispr-ops">
+            <h2 class="project-title">
+              <a href="https://github.com/AndrewPrakash1/crispr-ops" target="_blank" rel="noopener"
+                >crispr-ops</a
+              >
+            </h2>
+            <p class="project-body">
+              Audits how reference-only CRISPR off-target scores change under a
+              population’s common variants, with a re-derivable agent trace. Frozen panel:
+              60 guide×population rows, 9,639 site rows; research use only — no clinical
+              claims.
+            </p>
+            <div class="project-meta">
+              <span class="badge">Scientific ML</span>
+              <span class="metric">60 rows · 9,639 sites · re-derivable SQLite</span>
+              <a
+                class="chip-link"
+                href="https://github.com/AndrewPrakash1/crispr-ops"
+                target="_blank"
+                rel="noopener"
+                >Code</a
+              >
+            </div>
+          </li>
+
+          <li class="project-item" id="machines-play">
+            <h2 class="project-title">
+              <a
+                href="https://github.com/AndrewPrakash1/machines-play"
+                target="_blank"
+                rel="noopener"
+                >machines-play</a
+              >
+              <span class="badge" style="margin-left: 8px; vertical-align: middle"
+                >Mesa Island</span
+              >
+            </h2>
+            <p class="project-body">
+              Python mesa island for Cloos et al., <em>Is this machine playing?</em> —
+              open-ended agent, persistent text memory, four held-out goals. Demo
+              ablations: rock notes → 3 vs 2 five-block towers; spire-throw notes land
+              (~28 s left) vs miss without them.
+            </p>
+            <div class="project-meta">
+              <span class="badge">Embodied agents</span>
+              <span class="metric">60 Hz · 4 held-out goals · stdlib-only engine</span>
+              <a
+                class="chip-link"
+                href="https://github.com/AndrewPrakash1/machines-play"
+                target="_blank"
+                rel="noopener"
+                >Code</a
+              >
+            </div>
+          </li>
+
+          <li class="project-item" id="veriloop">
+            <h2 class="project-title">
+              <a href="https://github.com/AndrewPrakash1/veriloop" target="_blank" rel="noopener"
+                >veriloop</a
+              >
+            </h2>
+            <p class="project-body">
+              State-verified rewards and self-healing post-training for multi-step
+              compliance and database agents (Lexsi AI Safety &amp; Alignment Hackathon,
+              Track 3). Reward reads the database and audit log — not the model’s prose.
+            </p>
+            <div class="project-meta">
+              <span class="badge">Agent safety</span>
+              <span class="metric">Lexsi Track 3 · AgentTune + AuditKIT</span>
+              <a
+                class="chip-link"
+                href="https://github.com/AndrewPrakash1/veriloop"
+                target="_blank"
+                rel="noopener"
+                >Code</a
+              >
+            </div>
+          </li>
+
+          <li class="project-item" id="onepass">
+            <h2 class="project-title">
+              <a
+                href="https://github.com/AndrewPrakash1/drone-video-3d"
+                target="_blank"
+                rel="noopener"
+                >OnePass</a
+              >
+              <span class="metric" style="margin-left: 8px">drone-video-3d</span>
+            </h2>
+            <p class="project-body">
+              Single-pass drone video → georeferenced, measurable 3D; proxy mission
+              recovers a known 20.0 m length within 1 m / 5%. Classical photogrammetry is
+              authoritative; optional Gaussian splatting never moves the metric cloud.
+            </p>
+            <div class="project-meta">
+              <span class="badge">Computer vision</span>
+              <span class="metric">20.0 m eave · PASS within 1 m / 5%</span>
+              <a
+                class="chip-link"
+                href="https://github.com/AndrewPrakash1/drone-video-3d"
+                target="_blank"
+                rel="noopener"
+                >Code</a
+              >
+            </div>
+          </li>
+
+          <li class="project-item" id="touchtrace">
+            <h2 class="project-title">
+              <a href="https://github.com/AndrewPrakash1/Bios-Ps4" target="_blank" rel="noopener"
+                >TouchTrace</a
+              >
+              <span class="metric" style="margin-left: 8px">Bios-Ps4</span>
+            </h2>
+            <p class="project-body">
+              Egocentric hand tracking (BIOS V2, PS4): composite detection 96% precision /
+              97% recall, 0 identity switches. Built with the BIOS hackathon team —
+              upstream team repo
+              <a href="https://github.com/diksha13555/Bios-Ps4" target="_blank" rel="noopener"
+                >diksha13555/Bios-Ps4</a
+              >.
+            </p>
+            <div class="project-meta">
+              <span class="badge">Computer vision</span>
+              <span class="badge-strong badge">Team</span>
+              <span class="metric">96% P · 97% R · 0 ID switches</span>
+              <a
+                class="chip-link"
+                href="https://github.com/AndrewPrakash1/Bios-Ps4"
+                target="_blank"
+                rel="noopener"
+                >Code</a
+              >
+            </div>
+          </li>
+
+          <li class="project-item" id="gutgraph">
+            <h2 class="project-title">
+              <a href="https://github.com/AndrewPrakash1/gutgraph" target="_blank" rel="noopener"
+                >gutgraph</a
+              >
+            </h2>
+            <p class="project-body">
+              Full-stack botanical dispensary with five gut-council agents, tool-calling
+              into RecipeDB / FlavorDB, GST checkout, OTP auth, and persistent LLM memory
+              for registered users.
+            </p>
+            <div class="project-meta">
+              <span class="badge">Full-stack · agents</span>
+              <span class="metric">FastAPI · SQLite WAL · tool loop</span>
+              <a
+                class="chip-link"
+                href="https://github.com/AndrewPrakash1/gutgraph"
+                target="_blank"
+                rel="noopener"
+                >Code</a
+              >
+            </div>
+          </li>
+
+          <li class="project-item" id="rover">
+            <h2 class="project-title">
+              <a href="https://github.com/AndrewPrakash1/Rover" target="_blank" rel="noopener"
+                >Rover / H.A.R.D.</a
+              >
+            </h2>
+            <p class="project-body">
+              Edge-native industrial hazard assessment for the Snapdragon Multiverse
+              Hackathon (Top 10 / finalist): phone capture, Hexagon NPU detection,
+              on-device VLM reporting, and Arduino UNO Q actuation — offline. Team with
+              Piyush Tandon (and Ashwani Chaurasia on the portfolio write-up).
+            </p>
+            <div class="project-meta">
+              <span class="badge">Edge CV</span>
+              <span class="badge-strong badge">Hackathon finalist</span>
+              <a
+                class="chip-link"
+                href="https://github.com/AndrewPrakash1/Rover"
+                target="_blank"
+                rel="noopener"
+                >Code</a
+              >
+            </div>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Andrew Prakash</span>
+        <span><a href="mailto:andrewb2506@gmail.com">andrewb2506@gmail.com</a></span>
+      </div>
+    </footer>
+    <script src="js/site.js" defer></script>
+  </body>
+</html>
