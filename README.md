@@ -13,8 +13,8 @@ projects.html       selected projects (numbers from public READMEs)
 writing.html        Substack posts
 css/main.css
 js/site.js          theme + mobile nav
-assets/img/profile.jpg   monochrome portrait (placeholder until final photo)
-assets/Andrew_Prakash_CV.pdf   optional CV
+assets/img/profile.jpg       greyscale portrait
+assets/Andrew_Prakash_CV.pdf curriculum vitae
 favicon.svg
 .nojekyll
 ```
@@ -29,8 +29,8 @@ Open `http://127.0.0.1:8080`.
 
 ## Photo
 
-Replace `assets/img/profile.jpg` with a black-and-white portrait. The hero styles it as a monochrome photo slot.
+`assets/img/profile.jpg` is the greyscale hero portrait. Cache-bust with `?v=` when replacing it.
 
 ## CV
 
-Place a PDF at `assets/Andrew_Prakash_CV.pdf` when ready. Until then the CV links 404 on purpose.
+`assets/Andrew_Prakash_CV.pdf` is linked from the nav and home CTAs.

@@ -1,4 +1,4 @@
 # Assets
 
-- `img/profile.jpg` — monochrome hero portrait. Replace with Andrew’s final black-and-white photo (same path and filename).
-- `Andrew_Prakash_CV.pdf` — optional. Drop a CV PDF here so the CV nav links work.
+- `img/profile.jpg` — greyscale hero portrait of Andrew Prakash.
+- `Andrew_Prakash_CV.pdf` — curriculum vitae linked from the site nav and home CTAs.
