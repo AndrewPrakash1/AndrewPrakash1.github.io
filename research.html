@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0708" />
+    <script>
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark") t = "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "dark" ? "#0a0708" : "#faf6f5");
+      })();
+    </script>
+    <title>Research · Andrew Prakash</title>
+    <meta
+      name="description"
+      content="Research interests of Andrew Prakash: multi-agent RL credit assignment, mechanistic interpretability, on-device LLM inference, and computer vision."
+    />
+    <link rel="canonical" href="https://andrewprakash1.github.io/research.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="Andrew Prakash — home">
+          <span class="brand-name">Andrew Prakash</span>
+          <span class="brand-tamil" lang="ta">ஆண்ட்ரூ பிரகாஷ்</span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a class="nav-link" href="./">Home</a>
+          <a class="nav-link active" href="research.html">Research</a>
+          <a class="nav-link" href="projects.html">Projects</a>
+          <a class="nav-link" href="writing.html">Writing</a>
+          <a class="nav-link" href="assets/Andrew_Prakash_CV.pdf" target="_blank" rel="noopener">CV</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2" x2="12" y2="4" />
+              <line x1="12" y1="20" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4" y2="12" />
+              <line x1="20" y1="12" x2="22" y2="12" />
+              <line x1="6.34" y1="17.66" x2="4.93" y2="19.07" />
+              <line x1="19.07" y1="4.93" x2="17.66" y2="6.34" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content" id="main">
+      <div class="container page">
+        <header class="page-header">
+          <h1 class="page-title">Research</h1>
+          <p class="page-subtitle">
+            Directions I am actively reading and building toward. Numbers below come from
+            public experiment repos, not from unpublished claims.
+          </p>
+        </header>
+
+        <ul class="interest-list">
+          <li class="interest-item" id="marl">
+            <h2 class="interest-title">Multi-agent reinforcement learning</h2>
+            <p class="interest-body">
+              Focus: <strong>credit assignment in variable-population teams</strong> —
+              episodes where the set of active agents changes, so standard joint-action
+              value decompositions break. I care about methods that remain well-defined
+              when agents enter and leave mid-trajectory, and about evaluations that
+              stress that setting rather than fixed-team toy games.
+            </p>
+          </li>
+          <li class="interest-item" id="interp">
+            <h2 class="interest-title">Mechanistic interpretability of LLMs</h2>
+            <p class="interest-body">
+              Understanding what instruction tuning actually changes inside a matched
+              base/instruct pair. In
+              <a
+                href="https://github.com/AndrewPrakash1/model-diff-interp"
+                target="_blank"
+                rel="noopener"
+                >model-diff-interp</a
+              >, swapping the instruct residual into the base model at
+              <strong>layer 22</strong> recovers <strong>94.5%</strong> of next-token
+              KL(instruct ‖ base) on a 20-prompt CPU run, while relative weight change is
+              roughly flat by depth — weights move everywhere; the instruct decision is
+              carried late.
+            </p>
+          </li>
+          <li class="interest-item" id="edge">
+            <h2 class="interest-title">Efficient on-device LLM inference</h2>
+            <p class="interest-body">
+              Characterising reasoning models under memory, thermal, and latency limits of
+              single-board computers. On a Raspberry Pi 5 (8 GB),
+              DeepSeek-R1-Distill-Qwen-1.5B Q4_K_M via llama.cpp reaches
+              <strong>12.31 tok/s</strong> (2 threads) at
+              <strong>~2.1 GB</strong> peak RSS; generation is memory-bandwidth-bound
+              (2 threads faster than 4), and long thinking traces dominate latency.
+              Details in
+              <a
+                href="https://github.com/AndrewPrakash1/deepseek-r1-distill-pi5"
+                target="_blank"
+                rel="noopener"
+                >deepseek-r1-distill-pi5</a
+              >.
+            </p>
+          </li>
+          <li class="interest-item" id="vision">
+            <h2 class="interest-title">Computer vision</h2>
+            <p class="interest-body">
+              Metric reconstruction and egocentric perception.
+              <a
+                href="https://github.com/AndrewPrakash1/drone-video-3d"
+                target="_blank"
+                rel="noopener"
+                >OnePass</a
+              >
+              turns a single drone pass into a georeferenced 3D model whose proxy eave
+              check recovers a known <strong>20.0 m</strong> within 1 m / 5%.
+              <a href="https://github.com/AndrewPrakash1/Bios-Ps4" target="_blank" rel="noopener"
+                >TouchTrace</a
+              >
+              (BIOS hackathon team) tracks egocentric hands with composite detection
+              <strong>96% precision / 97% recall</strong> and
+              <strong>0</strong> identity switches on a scripted benchmark.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Andrew Prakash</span>
+        <span><a href="mailto:andrewb2506@gmail.com">andrewb2506@gmail.com</a></span>
+      </div>
+    </footer>
+    <script src="js/site.js" defer></script>
+  </body>
+</html>

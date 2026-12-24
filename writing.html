@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0708" />
+    <script>
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark") t = "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "dark" ? "#0a0708" : "#faf6f5");
+      })();
+    </script>
+    <title>Writing · Andrew Prakash</title>
+    <meta
+      name="description"
+      content="Essays and technical notes by Andrew Prakash on Substack — AI policy, systems write-ups, and experiment logs."
+    />
+    <link rel="canonical" href="https://andrewprakash1.github.io/writing.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="Andrew Prakash — home">
+          <span class="brand-name">Andrew Prakash</span>
+          <span class="brand-tamil" lang="ta">ஆண்ட்ரூ பிரகாஷ்</span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="Open menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a class="nav-link" href="./">Home</a>
+          <a class="nav-link" href="research.html">Research</a>
+          <a class="nav-link" href="projects.html">Projects</a>
+          <a class="nav-link active" href="writing.html">Writing</a>
+          <a class="nav-link" href="assets/Andrew_Prakash_CV.pdf" target="_blank" rel="noopener">CV</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2" x2="12" y2="4" />
+              <line x1="12" y1="20" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4" y2="12" />
+              <line x1="20" y1="12" x2="22" y2="12" />
+              <line x1="6.34" y1="17.66" x2="4.93" y2="19.07" />
+              <line x1="19.07" y1="4.93" x2="17.66" y2="6.34" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content" id="main">
+      <div class="container page">
+        <header class="page-header">
+          <h1 class="page-title">Writing</h1>
+          <p class="page-subtitle">
+            Longer notes on
+            <a href="https://andrewpraks.substack.com" target="_blank" rel="noopener"
+              >Substack</a
+            >. Titles and dates from the public feed.
+          </p>
+        </header>
+
+        <ul class="writing-list">
+          <li class="writing-item">
+            <h2 class="writing-title">
+              <a
+                href="https://andrewpraks.substack.com/p/terrible-is-a-gross-understatement"
+                target="_blank"
+                rel="noopener"
+                >Terrible is a gross understatement of AI development in India</a
+              >
+            </h2>
+            <p class="writing-body">
+              The greedy algorithm driving India’s “AI” boom — sovereign-model subsidies,
+              Token Factory hosting, and contracts that ask too little.
+            </p>
+            <div class="writing-meta">
+              <span class="metric">19 Nov 2026</span>
+              <a
+                class="chip-link"
+                href="https://andrewpraks.substack.com/p/terrible-is-a-gross-understatement"
+                target="_blank"
+                rel="noopener"
+                >Read</a
+              >
+            </div>
+          </li>
+          <li class="writing-item">
+            <h2 class="writing-title">
+              <a
+                href="https://andrewpraks.substack.com/p/trustworthy-3d-hand-motion-from-egocentric"
+                target="_blank"
+                rel="noopener"
+                >Trustworthy 3D hand motion from egocentric factory video: Building
+                TouchTrace</a
+              >
+            </h2>
+            <p class="writing-body">
+              How the BIOS hackathon team built a hand-tracking pipeline that rates its
+              own accuracy, with the code behind each stage.
+            </p>
+            <div class="writing-meta">
+              <span class="metric">1 Nov 2026</span>
+              <a
+                class="chip-link"
+                href="https://andrewpraks.substack.com/p/trustworthy-3d-hand-motion-from-egocentric"
+                target="_blank"
+                rel="noopener"
+                >Read</a
+              >
+            </div>
+          </li>
+          <li class="writing-item">
+            <h2 class="writing-title">
+              <a
+                href="https://andrewpraks.substack.com/p/espresso-vs-cruel-summer-teaching"
+                target="_blank"
+                rel="noopener"
+                >Espresso vs. Cruel Summer: Teaching AI to Recognize Pop Star Voices</a
+              >
+            </h2>
+            <p class="writing-body">
+              A CNN approach using spectrograms to classify music.
+            </p>
+            <div class="writing-meta">
+              <span class="metric">20 Jun 2026</span>
+              <a
+                class="chip-link"
+                href="https://andrewpraks.substack.com/p/espresso-vs-cruel-summer-teaching"
+                target="_blank"
+                rel="noopener"
+                >Read</a
+              >
+            </div>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Andrew Prakash</span>
+        <span
+          ><a href="https://andrewpraks.substack.com" target="_blank" rel="noopener"
+            >andrewpraks.substack.com</a
+          ></span
+        >
+      </div>
+    </footer>
+    <script src="js/site.js" defer></script>
+  </body>
+</html>

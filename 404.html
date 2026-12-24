@@ -1,31 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Not found — Andrew Prakash</title>
-    <meta http-equiv="refresh" content="0; url=./" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <style>
-      html,
-      body {
-        margin: 0;
-        background: #010002;
-        color: #fff;
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-      }
-      main {
-        padding: 4rem 1.5rem;
-      }
-      a {
-        color: #d9ff47;
-      }
-    </style>
+    <meta name="theme-color" content="#0a0708" />
+    <script>
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark") t = "dark";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <title>Not found · Andrew Prakash</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Instrument+Serif&family=Noto+Sans+Tamil:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
   </head>
   <body>
-    <main>
-      <p>This page is not on the site.</p>
-      <p><a href="./">Back to Andrew Prakash</a></p>
+    <main class="main-content">
+      <div class="container page" style="text-align: center; padding-top: 20vh">
+        <p class="hero-eyebrow">404</p>
+        <h1 class="page-title">Page not found</h1>
+        <p class="page-subtitle" style="margin-inline: auto">
+          That URL is not on this site.
+          <a href="/">Return home</a>.
+        </p>
+      </div>
     </main>
   </body>
 </html>
